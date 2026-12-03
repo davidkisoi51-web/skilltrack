@@ -12,14 +12,4 @@ services:
       - key: NODE_ENV
         value: production
       - key: DATABASE_URL
-        fromDatabase:
-          name: skilltrack-db
-          property: connectionString
-
-databases:
-  - name: skilltrack-db
-    region: oregon
-    plan: free
-    databaseName: skilltrack
-    user: skilltrack_app
-    ipAllowList: []
+        sync: false
