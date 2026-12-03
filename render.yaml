@@ -19,7 +19,7 @@ services:
 databases:
   - name: skilltrack-db
     region: oregon
-    plan: 0.1c-256mb
+    plan: free
     databaseName: skilltrack
     user: skilltrack_app
     ipAllowList: []

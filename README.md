@@ -63,7 +63,7 @@ and its PostgreSQL database. Connect the GitHub repository in Render and create
 a Blueprint from this file. Render supplies `DATABASE_URL` to the web service
 using the database's private connection.
 
-The web service uses Render's Free plan. The database is configured with the
-`0.1c-256mb` plan for durable storage; this is a paid plan. Render Free
-PostgreSQL instances expire after 30 days, so the Blueprint does not select one.
-Check Render's current pricing before applying the Blueprint.
+The web service and database use Render's Free plan. Free PostgreSQL databases
+expire 30 days after creation. They become inaccessible at expiration and are
+deleted after a further 14-day grace period unless upgraded. Upgrade the database
+to a paid plan before expiration if you need to keep its data.
