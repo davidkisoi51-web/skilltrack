@@ -87,11 +87,12 @@ const parseId = (value: unknown): number | undefined => {
   return Number.isInteger(id) && id > 0 ? id : undefined;
 };
 
-export const getGoals = (_req: Request, res: Response) => {
-  res.json({ goals: getAllGoals() });
+export const getGoals = async (_req: Request, res: Response) => {
+  const goals = await getAllGoals();
+  return res.json({ goals });
 };
 
-export const createGoal = (req: Request, res: Response) => {
+export const createGoal = async (req: Request, res: Response) => {
   if (!isRecord(req.body)) {
     return res.status(400).json({ message: "Request body must be a JSON object." });
   }
@@ -101,7 +102,7 @@ export const createGoal = (req: Request, res: Response) => {
     return res.status(400).json({ message: goalData });
   }
 
-  const goal = addGoal({
+  const goal = await addGoal({
     name: goalData.name!,
     category: goalData.category!,
     targetDate: goalData.targetDate!,
@@ -110,13 +111,13 @@ export const createGoal = (req: Request, res: Response) => {
   return res.status(201).json({ message: "Goal created successfully.", goal });
 };
 
-export const getGoal = (req: Request, res: Response) => {
+export const getGoal = async (req: Request, res: Response) => {
   const id = parseId(req.params.id);
   if (id === undefined) {
     return res.status(400).json({ message: "Goal id must be a positive integer." });
   }
 
-  const goal = getGoalById(id);
+  const goal = await getGoalById(id);
   if (!goal) {
     return res.status(404).json({ message: "Goal not found." });
   }
@@ -124,7 +125,7 @@ export const getGoal = (req: Request, res: Response) => {
   return res.json({ goal });
 };
 
-export const updateGoal = (req: Request, res: Response) => {
+export const updateGoal = async (req: Request, res: Response) => {
   const id = parseId(req.params.id);
   if (id === undefined) {
     return res.status(400).json({ message: "Goal id must be a positive integer." });
@@ -138,7 +139,7 @@ export const updateGoal = (req: Request, res: Response) => {
     return res.status(400).json({ message: goalData });
   }
 
-  const goal = updateGoalById(id, goalData);
+  const goal = await updateGoalById(id, goalData);
   if (!goal) {
     return res.status(404).json({ message: "Goal not found." });
   }
@@ -146,13 +147,13 @@ export const updateGoal = (req: Request, res: Response) => {
   return res.json({ message: "Goal updated successfully.", goal });
 };
 
-export const deleteGoal = (req: Request, res: Response) => {
+export const deleteGoal = async (req: Request, res: Response) => {
   const id = parseId(req.params.id);
   if (id === undefined) {
     return res.status(400).json({ message: "Goal id must be a positive integer." });
   }
 
-  const goal = deleteGoalById(id);
+  const goal = await deleteGoalById(id);
   if (!goal) {
     return res.status(404).json({ message: "Goal not found." });
   }
